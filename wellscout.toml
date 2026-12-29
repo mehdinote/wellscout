@@ -1,0 +1,37 @@
+# wellscout configuration. Every key is optional; omitted keys keep their defaults.
+
+[data]
+raw_dir = "data/raw"
+sample_dir = "data/sample"
+
+[labels]
+# Exploration wellbores whose content is one of these count as discoveries.
+discovery_contents = ["OIL", "GAS", "OIL/GAS", "GAS/CONDENSATE", "OIL/GAS/CONDENSATE"]
+# ... and these count as dry holes (shows are treated as non-discoveries).
+dry_contents = ["DRY", "SHOWS", "OIL SHOWS", "GAS SHOWS", "OIL/GAS SHOWS", "WATER"]
+
+[features]
+bandwidth_km = 5.0
+success_prior_strength = 2.0
+nearest_formations = 7
+formation_radius_km = 30.0
+
+[model]
+n_splits = 5
+block_km = 50.0
+seed = 42
+learning_rate = 0.05
+max_iter = 300
+max_leaf_nodes = 15
+min_samples_leaf = 20
+l2_regularization = 1.0
+
+[grid]
+cell_km = 5.0
+exclusion_km = 2.0
+max_well_distance_km = 40.0
+top_n = 25
+min_separation_km = 10.0
+
+[output]
+dir = "outputs"
