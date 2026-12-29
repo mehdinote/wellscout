@@ -36,6 +36,7 @@ dependencies = [
   "shapely>=2.0",
   "requests>=2.31",
   "folium>=0.15",
+  "tomli>=2.0; python_version < '3.11'",
 ]
 
 [project.optional-dependencies]
